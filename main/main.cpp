@@ -1,9 +1,36 @@
 #include "Arduino.h"
+#include "Core0Tasks.h"
+#include "ISR.h"
+#include "esp_log.h"
+
+#define RTC_INT_PIN 35
 
 extern "C" void app_main()
 {
-    initArduino();
-    pinMode(4, OUTPUT);
-    digitalWrite(4, HIGH);
-    // Do your own thing
+    initArduino(); 
+    
+    RTC.begin();
+    if(RTC.isConnected() == false)
+    {
+        ESP_LOGI("AppMain","%s\n","RTC NOT CONNECTED!");
+    }else{
+        ESP_LOGI("AppMain","%s\n","*** RTC DS3231 ***");
+    }
+    RTC.startClock();
+    if(RTC.isRunning()){
+        ESP_LOGI("AppMain","%s\n","RTC is running");	
+    }else{
+        ESP_LOGI("AppMain","%s\n","RTC is NOT running");        
+    }
+
+    RTC.clearAlarm1();
+    RTC.enableAlarm1();
+    RTC.disableAlarm2();
+    RTC.setAlarm1(20);
+    RTC.enableAlarmPin();
+    
+    Core0TaskCreation();
+    attachInterrupt(digitalPinToInterrupt(35),RTC_ISR,FALLING);
+
+    return;
 }
