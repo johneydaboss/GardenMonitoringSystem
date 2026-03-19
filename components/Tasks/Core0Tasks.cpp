@@ -9,7 +9,7 @@ static void tF_UpdateStats(void* params){
     while(1){
         xTaskNotifyWaitIndexed(0, 0x0, 0xFFFFFFFF,&u32_notification_val,pdMS_TO_TICKS(portMAX_DELAY));
         RTC.clearAlarm1();
-        ESP_LOGI("UpdateStatsTask","%u\n",(unsigned int)RTC.getSeconds());
+        ESP_LOGI("UpdateStatsTask","%s\n",(RTC.getTimeString()).c_str());
     }
     return;
 }
