@@ -1,5 +1,6 @@
 #include "Arduino.h"
 #include "Core0Tasks.h"
+#include "Core1Tasks.h"
 #include "ISR.h"
 #include "esp_log.h"
 
@@ -30,6 +31,7 @@ extern "C" void app_main()
     RTC.enableAlarmPin();
     
     Core0TaskCreation();
+    Core1TaskCreation();
     attachInterrupt(digitalPinToInterrupt(35),RTC_ISR,FALLING);
 
     return;

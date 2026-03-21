@@ -1,15 +1,17 @@
 #include "Core0Tasks.h"
-#include "esp_log.h"
-#include "ISR.h"
+
 TaskHandle_t tH_UpdateStats;
-
-
+QueueHandle_t qH_StatsQueue = NULL;
 static void tF_UpdateStats(void* params){
     uint32_t u32_notification_val;
+    qH_StatsQueue = xQueueCreate(1, sizeof(GardenStats));
     while(1){
-        xTaskNotifyWaitIndexed(0, 0x0, 0xFFFFFFFF,&u32_notification_val,pdMS_TO_TICKS(portMAX_DELAY));
+        GardenStats st_currentStats;
+        xTaskNotifyWaitIndexed(0, 0x0, 0xFFFFFFFF,&u32_notification_val,portMAX_DELAY);
         RTC.clearAlarm1();
-        ESP_LOGI("UpdateStatsTask","%s\n",(RTC.getTimeString()).c_str());
+        st_currentStats.st_currTime = RTC.getDateTime();
+        xQueueSendToBack(qH_StatsQueue,&st_currentStats,portMAX_DELAY);
+        ESP_LOGI("UpdateStatsTask","%u\n",(unsigned int)RTC.getSeconds());
     }
     return;
 }
