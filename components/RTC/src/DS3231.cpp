@@ -636,6 +636,19 @@ void DS3231::setDateTime(tm)
 {
 }
 
+tm DS3231::getDateTime(){
+	tm currDateTime;
+	currDateTime.tm_sec = getSeconds();
+	currDateTime.tm_min = getMinutes();
+	currDateTime.tm_hour = getHours();
+	currDateTime.tm_wday = getWeek() - 1;
+	currDateTime.tm_mday = getDay();
+	currDateTime.tm_mon = getMonth() - 1;
+	currDateTime.tm_year = getYear() - 1900;
+
+	return currDateTime;
+}
+
 /*-----------------------------------------------------------
 setEpoch()
 
