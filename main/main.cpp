@@ -3,7 +3,7 @@
 #include "Core1Tasks.h"
 #include "ISR.h"
 #include "esp_log.h"
-
+#include "RainMaker.h"
 #define RTC_INT_PIN 35
 
 extern "C" void app_main()
@@ -30,6 +30,7 @@ extern "C" void app_main()
     RTC.setAlarm1(20);
     RTC.enableAlarmPin();
     
+    RainMaker_Setup();
     Core0TaskCreation();
     Core1TaskCreation();
     attachInterrupt(digitalPinToInterrupt(35),RTC_ISR,FALLING);

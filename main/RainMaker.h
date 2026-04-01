@@ -1,0 +1,1 @@
+extern void RainMaker_Setup();

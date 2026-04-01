@@ -2,6 +2,9 @@
 
 TaskHandle_t tH_UpdateStats;
 QueueHandle_t qH_StatsQueue = NULL;
+
+uint32_t interruptCtr = 0;
+
 static void tF_UpdateStats(void* params){
     uint32_t u32_notification_val;
     qH_StatsQueue = xQueueCreate(1, sizeof(GardenStats));
@@ -12,6 +15,8 @@ static void tF_UpdateStats(void* params){
         st_currentStats.st_currTime = RTC.getDateTime();
         xQueueSendToBack(qH_StatsQueue,&st_currentStats,portMAX_DELAY);
         ESP_LOGI("UpdateStatsTask","%u\n",(unsigned int)RTC.getSeconds());
+
+        interruptCtr++;
     }
     return;
 }
