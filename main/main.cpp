@@ -1,4 +1,3 @@
-#include "Arduino.h"
 #include "Core0Tasks.h"
 #include "Core1Tasks.h"
 #include "ISR.h"
@@ -8,7 +7,6 @@
 
 extern "C" void app_main()
 {
-    initArduino(); 
     
     RTC.begin();
     if(RTC.isConnected() == false)
