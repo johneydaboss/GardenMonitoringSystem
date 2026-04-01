@@ -2,7 +2,7 @@
 #include "Core0Tasks.h"
 #include "freertos/task.h"
 
-DS3231 RTC;
+//DS3231 RTC;
 
 void RTC_ISR(){
     /*notify UpdateStats task in Core0*/

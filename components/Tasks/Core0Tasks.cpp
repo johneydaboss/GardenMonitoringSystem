@@ -8,10 +8,10 @@ static void tF_UpdateStats(void* params){
     while(1){
         GardenStats st_currentStats;
         xTaskNotifyWaitIndexed(0, 0x0, 0xFFFFFFFF,&u32_notification_val,portMAX_DELAY);
-        RTC.clearAlarm1();
-        st_currentStats.st_currTime = RTC.getDateTime();
+        //RTC.clearAlarm1();
+        st_currentStats.st_currTime = (tm)0;//RTC.getDateTime();
         xQueueSendToBack(qH_StatsQueue,&st_currentStats,portMAX_DELAY);
-        ESP_LOGI("UpdateStatsTask","%u\n",(unsigned int)RTC.getSeconds());
+        ESP_LOGI("UpdateStatsTask","%u\n",(unsigned int)st_currentStats.st_currTime.tm_sec);
     }
     return;
 }
