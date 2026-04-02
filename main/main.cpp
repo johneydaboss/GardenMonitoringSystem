@@ -15,32 +15,11 @@ extern "C" void app_main()
 {
     i2c_dev_t i2c_rtc_device;
     /*Initialize i2c*/
-    i2cdev_init();
+    //i2cdev_init();
 
     /*Create ds3231 descriptor*/
-    ds3231_init_desc(&i2c_rtc_device, I2C_NUM_0, CONFIG_I2C_SDA_PIN, CONFIG_I2C_SCL_PIN);
+    //ds3231_init_desc(&i2c_rtc_device, I2C_NUM_0, CONFIG_I2C_SDA_PIN, CONFIG_I2C_SCL_PIN);
 
-   /* RTC.begin();
-    if(RTC.isConnected() == false)
-    {
-        ESP_LOGI("AppMain","%s\n","RTC NOT CONNECTED!");
-    }else{
-        ESP_LOGI("AppMain","%s\n","*** RTC DS3231 ***");
-    }
-    RTC.startClock();
-    if(RTC.isRunning()){
-        ESP_LOGI("AppMain","%s\n","RTC is running");	
-    }else{
-        ESP_LOGI("AppMain","%s\n","RTC is NOT running");        
-    }
-
-    RTC.clearAlarm1();
-    RTC.enableAlarm1();
-    RTC.disableAlarm2();
-    RTC.setAlarm1(20);
-    RTC.enableAlarmPin();
-    */
-   
     RainMaker_Setup();
     Core0TaskCreation();
     Core1TaskCreation();

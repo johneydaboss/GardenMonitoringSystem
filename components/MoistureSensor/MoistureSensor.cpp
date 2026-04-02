@@ -26,7 +26,7 @@ uint16_t MoistureSensor::ReadCurrentVal(){
     uint16_t u16_sensorAvg;
 
     for(int i = 0; i < 100; i++){
-        u32_runningSum += analogRead(u8_inputPin_);
+        u32_runningSum += 0;//analogRead(u8_inputPin_);
     }
     
     u16_sensorAvg = (u32_runningSum/100);

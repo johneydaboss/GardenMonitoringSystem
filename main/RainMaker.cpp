@@ -52,6 +52,9 @@ void RainMaker_Setup(){
     esp_rmaker_param_add_ui_type(timeParam, ESP_RMAKER_UI_TEXT);
     esp_rmaker_device_add_param(garden_data_device, timeParam);
 
+
+    esp_rmaker_node_add_device(node, garden_data_device);
+
     /* Start the ESP RainMaker Agent */
     esp_rmaker_start();
 

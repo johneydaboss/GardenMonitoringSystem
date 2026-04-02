@@ -127,11 +127,11 @@ esp_err_t app_wifi_internal_start(const char *pop, const char *service_name,
 #ifdef CONFIG_NETWORK_PROV_NETWORK_TYPE_WIFI
     /* Configuration for the provisioning manager */
     network_prov_mgr_config_t config = {
-/*#ifdef CONFIG_APP_NETWORK_RESET_PROV_ON_FAILURE
+#ifdef CONFIG_APP_NETWORK_RESET_PROV_ON_FAILURE
         .network_prov_wifi_conn_cfg = {
             .wifi_conn_attempts =  CONFIG_APP_NETWORK_PROV_MAX_RETRY_CNT,
         },
-#endif*/
+#endif
         /* What is the Provisioning Scheme that we want ?
          * network_prov_scheme_softap or network_prov_scheme_ble */
 #ifdef CONFIG_APP_NETWORK_PROV_TRANSPORT_BLE
