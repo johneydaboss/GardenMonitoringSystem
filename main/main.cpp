@@ -2,6 +2,7 @@
 #include "Core1Tasks.h"
 #include "ISR.h"
 #include "esp_log.h"
+#include "RainMaker.h"
 #include "driver/gpio.h"
 #include <ds3231.h>
 
@@ -39,7 +40,8 @@ extern "C" void app_main()
     RTC.setAlarm1(20);
     RTC.enableAlarmPin();
     */
-
+   
+    RainMaker_Setup();
     Core0TaskCreation();
     Core1TaskCreation();
 

@@ -15,5 +15,7 @@ void Core0TaskCreation();
 extern TaskHandle_t tH_UpdateStats;
 extern QueueHandle_t qH_StatsQueue;
 
+extern uint32_t interruptCtr;
+
 #endif
 
