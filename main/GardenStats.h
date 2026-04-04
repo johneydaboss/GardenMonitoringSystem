@@ -4,7 +4,7 @@
 #include "time.h"
 
 typedef struct GardenStats{
-    tm st_currTime;
+    struct tm st_currTime;
     uint16_t u16_MoistureReading;
     //Moisture Reading
     //Temperature

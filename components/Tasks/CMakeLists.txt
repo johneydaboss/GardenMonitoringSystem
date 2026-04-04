@@ -1,5 +1,5 @@
 idf_component_register(
-    SRCS "Core0Tasks.cpp" "Core1Tasks.cpp"
+    SRCS "Core0Tasks.c" "Core1Tasks.c"
     INCLUDE_DIRS "."
-    REQUIRES ISR main
+    REQUIRES RTC_App main
 )

@@ -14,5 +14,6 @@ dependencies:
   #   # `public` flag doesn't have an effect dependencies of the `main` component.
   #   # All dependencies of `main` are public by default.
   #   public: true
-  # espressif/arduino-esp32: "3.2.0"
-  esp-idf-lib/ds3231: '*'
+  esp-idf-lib/ds3231: 1.1.7
+  espressif/esp_rainmaker: 1.12.3
+  espressif/rmaker_app_network: 1.4.1
